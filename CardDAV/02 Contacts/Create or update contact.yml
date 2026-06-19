@@ -1,0 +1,35 @@
+info:
+  name: Create or update contact
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{sabreURL}}/addressbooks/{{baseId}}/{{addressBookId}}/{{vcardUid}}.vcf"
+  headers:
+    - name: Content-Type
+      value: application/vcard+json
+    - name: Accept
+      value: application/json, text/plain, */*
+  body:
+    type: json
+    data: |-
+      [
+        "vcard",
+        [
+          ["version", {}, "text", "4.0"],
+          ["uid", {}, "text", "{{vcardUid}}"],
+          ["fn", {}, "text", "Template Contact"],
+          ["email", {}, "text", "{{delegatedUserEmail}}"]
+        ]
+      ]
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

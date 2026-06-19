@@ -1,0 +1,68 @@
+info:
+  name: Find event by Summary
+  type: http
+  seq: 1
+
+http:
+  method: REPORT
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}"
+  headers:
+    - name: Depth
+      value: "1"
+    - name: Content-Type
+      value: application/xml
+    - name: Accept
+      value: application/xml
+  body:
+    type: xml
+    data: |-
+      <?xml version="1.0" encoding="utf-8"?>
+      <c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav">
+        <d:prop>
+          <d:getetag/>
+          <c:calendar-data/>
+        </d:prop>
+        <c:filter>
+          <c:comp-filter name="VCALENDAR">
+            <c:comp-filter name="VEVENT">
+              <c:prop-filter name="SUMMARY">
+                <c:text-match collation="i;octet" match-type="contains">{{eventSummary}}</c:text-match>
+              </c:prop-filter>
+            </c:comp-filter>
+          </c:comp-filter>
+        </c:filter>
+      </c:calendar-query>
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status !== 207) {
+          throw new Error(`Expected 207 Multi-Status, got ${res.status}`);
+        }
+
+        const responseBody = typeof res.body === 'string'
+          ? res.body
+          : String(res.body ?? '');
+
+        const hrefMatch = responseBody.match(/<d:href>\s*\/calendars\/([^/]+)\/([^/]+)\/([^<]+?)\.ics\s*<\/d:href>/);
+
+        if (!hrefMatch) {
+          throw new Error('Unable to extract event href from calendar-query response');
+        }
+
+        const [, extractedBaseId, extractedCalendarId, extractedEventUid] = hrefMatch;
+
+        bru.setEnvVar('baseId', extractedBaseId);
+        bru.setEnvVar('calendarId', extractedCalendarId);
+        bru.setEnvVar('eventUid', extractedEventUid);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

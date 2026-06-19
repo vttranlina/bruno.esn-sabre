@@ -1,0 +1,21 @@
+info:
+  name: Delete contact
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{sabreURL}}/addressbooks/{{baseId}}/{{addressBookId}}/{{vcardUid}}.vcf"
+  headers:
+    - name: Accept
+      value: application/vcard+json
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,21 @@
+info:
+  name: Delete event ICS
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}/{{eventUid}}.ics"
+  headers:
+    - name: Content-Type
+      value: text/calendar; charset=utf-8
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

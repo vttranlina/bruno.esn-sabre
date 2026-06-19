@@ -1,0 +1,50 @@
+info:
+  name: Create or update event ICS
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}/{{eventUid}}.ics"
+  headers:
+    - name: Content-Type
+      value: text/calendar; charset=utf-8
+  body:
+    type: text
+    data: |-
+      BEGIN:VCALENDAR
+      VERSION:2.0
+      PRODID:-//Linagora//Twake-Calendar//EN
+      BEGIN:VTIMEZONE
+      TZID:Asia/Ho_Chi_Minh
+      BEGIN:STANDARD
+      TZOFFSETFROM:+0700
+      TZOFFSETTO:+0700
+      TZNAME:ICT
+      DTSTART:19700101T000000
+      END:STANDARD
+      END:VTIMEZONE
+      BEGIN:VEVENT
+      UID:6464137d-379c-4722-8b0f-73744544804e
+      TRANSP:OPAQUE
+      DTSTART;TZID=Asia/Ho_Chi_Minh:20260619T193000
+      CLASS:PUBLIC
+      SEQUENCE:1
+      X-OPENPAAS-VIDEOCONFERENCE:
+      SUMMARY:Tung123
+      DTSTAMP:20260619T111237Z
+      DTEND;TZID=Asia/Ho_Chi_Minh:20260619T200000
+      ORGANIZER:mailto:vttran@example.com
+      ATTENDEE;PARTSTAT=ACCEPTED;RSVP=FALSE;ROLE=CHAIR;CUTYPE=INDIVIDUAL:mailto:vttran@example.com
+      END:VEVENT
+      END:VCALENDAR
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

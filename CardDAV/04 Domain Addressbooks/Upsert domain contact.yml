@@ -1,0 +1,33 @@
+info:
+  name: Upsert domain contact
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{sabreURL}}/addressbooks/{{domainId}}/dab/{{vcardUid}}.vcf"
+  headers:
+    - name: TwakeCalendarToken
+      value: "{{technicalToken}}"
+    - name: Content-Type
+      value: application/vcard+json
+    - name: Accept
+      value: application/json, text/plain, */*
+  body:
+    type: json
+    data: |-
+      [
+        "vcard",
+        [
+          ["version", {}, "text", "4.0"],
+          ["uid", {}, "text", "{{vcardUid}}"],
+          ["fn", {}, "text", "Template Domain Contact"],
+          ["email", {}, "text", "{{delegatedUserEmail}}"]
+        ]
+      ]
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

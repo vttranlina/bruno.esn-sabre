@@ -1,0 +1,31 @@
+info:
+  name: Find events by sync token
+  type: http
+  seq: 4
+
+http:
+  method: REPORT
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}.json"
+  headers:
+    - name: Depth
+      value: "0"
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "sync-token": "{{syncToken}}"
+      }
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

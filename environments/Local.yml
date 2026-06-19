@@ -1,0 +1,42 @@
+name: Local
+variables:
+- name: sabreURL
+  value: https://sabre-dav.linagora.local
+- name: adminUsername
+  value: admin
+- name: adminPassword
+  value: '{{process.env.ESN_SABRE_LOCAL_ADMIN_PASSWORD}}'
+- name: userEmail
+  value: vttran@example.com
+- name: baseId
+  value: ''
+- name: calendarId
+  value: ''
+- name: eventUid
+  value: codex-smoke-event
+- name: eventSummary
+  value: Tung123
+- name: eventIcs
+  value: ''
+- name: syncToken
+  value: http://sabre.io/ns/sync/1
+- name: calendarName
+  value: Codex smoke calendar
+- name: delegatedUserId
+  value: ''
+- name: delegatedUserEmail
+  value: ''
+- name: addressBookId
+  value: collected
+- name: addressBookName
+  value: Collected contacts
+- name: vcardUid
+  value: codex-smoke-contact
+- name: domainId
+  value: ''
+- name: reportStart
+  value: 20260101T000000
+- name: reportEnd
+  value: 20270101T000000
+- name: technicalToken
+  value: '{{process.env.ESN_SABRE_LOCAL_TECHNICAL_TOKEN}}'

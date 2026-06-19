@@ -1,0 +1,40 @@
+info:
+  name: List user calendars Preview
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{sabreURL}}/calendars/{{baseId}}.json?personal=true&sharedDelegationStatus=accepted&sharedPublicSubscription=true&withRights=true"
+  headers:
+    - name: Accept
+      value: application/json
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status !== 200) {
+          throw new Error(`Expected 200 OK, got ${res.status}`);
+        }
+
+        const rawBody = res.getBody ? res.getBody() : res.body;
+        const body = typeof rawBody === 'string' ? JSON.parse(rawBody) : rawBody;
+        const calendars = body?._embedded?.['dav:calendar'] ?? [];
+
+        const preview = calendars.map(calendar => ({
+          'dav:name': calendar?.['dav:name'] ?? '',
+          '_links.self.href': calendar?._links?.self?.href ?? ''
+        }));
+
+        res.setBody(preview);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

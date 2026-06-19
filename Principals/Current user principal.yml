@@ -1,0 +1,52 @@
+info:
+  name: Current user principal
+  type: http
+  seq: 1
+
+http:
+  method: PROPFIND
+  url: "{{sabreURL}}/"
+  headers:
+    - name: Depth
+      value: "0"
+    - name: Content-Type
+      value: application/xml
+    - name: Accept
+      value: application/xml
+  body:
+    type: xml
+    data: |-
+      <?xml version="1.0" encoding="utf-8"?>
+      <d:propfind xmlns:d="DAV:">
+        <d:prop>
+          <d:current-user-principal/>
+        </d:prop>
+      </d:propfind>
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const responseBody = typeof res.body === 'string'
+          ? res.body
+          : String(res.body ?? '');
+
+        const principalMatch = responseBody.match(/<d:current-user-principal>[\s\S]*?<d:href>\/principals\/users\/([^/]+)\/<\/d:href>/);
+
+        if (!principalMatch) {
+          throw new Error('Unable to extract baseId from current-user-principal response');
+        }
+
+        const principalId = principalMatch[1];
+        bru.setEnvVar('baseId', principalId);
+        bru.setEnvVar('calendarId', principalId);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

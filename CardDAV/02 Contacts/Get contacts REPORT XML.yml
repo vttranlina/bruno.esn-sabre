@@ -1,0 +1,35 @@
+info:
+  name: Get contacts REPORT XML
+  type: http
+  seq: 3
+
+http:
+  method: REPORT
+  url: "{{sabreURL}}/addressbooks/{{baseId}}/{{addressBookId}}"
+  headers:
+    - name: Depth
+      value: "1"
+    - name: Content-Type
+      value: application/xml
+    - name: Accept
+      value: application/xml
+  body:
+    type: xml
+    data: |-
+      <?xml version="1.0" encoding="utf-8" ?>
+      <C:addressbook-query xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:carddav">
+        <D:prop>
+          <D:getetag/>
+          <C:address-data/>
+        </D:prop>
+      </C:addressbook-query>
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,42 @@
+info:
+  name: Find event by UID
+  type: http
+  seq: 2
+
+http:
+  method: REPORT
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}"
+  headers:
+    - name: Depth
+      value: "1"
+    - name: Content-Type
+      value: application/xml
+    - name: Accept
+      value: application/xml
+  body:
+    type: xml
+    data: |-
+      <c:calendar-query xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav">
+        <d:prop>
+          <d:getetag/>
+        </d:prop>
+        <c:filter>
+          <c:comp-filter name="VCALENDAR">
+            <c:comp-filter name="VEVENT">
+              <c:prop-filter name="UID">
+                <c:text-match collation="i;octet">{{eventUid}}</c:text-match>
+              </c:prop-filter>
+            </c:comp-filter>
+          </c:comp-filter>
+        </c:filter>
+      </c:calendar-query>
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

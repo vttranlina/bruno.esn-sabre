@@ -1,0 +1,42 @@
+info:
+  name: Subscribe shared calendar
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{sabreURL}}/calendars/{{baseId}}.json"
+  headers:
+    - name: Content-Type
+      value: application/json;charset=UTF-8
+    - name: Accept
+      value: application/json, text/plain, */*
+  body:
+    type: json
+    data: |-
+      {
+        "id": "{{calendarId}}-subscription",
+        "dav:name": "{{calendarName}} subscription",
+        "dav:acl": [
+          "dav:read",
+          "dav:write"
+        ],
+        "type": "subscription",
+        "openpaas:source": {
+          "_links": {
+            "self": {
+              "href": "/calendars/{{baseId}}/{{calendarId}}.json"
+            }
+          }
+        }
+      }
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

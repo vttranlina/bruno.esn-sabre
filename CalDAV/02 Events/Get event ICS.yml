@@ -1,0 +1,39 @@
+info:
+  name: Get event ICS
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{sabreURL}}/calendars/{{baseId}}/{{calendarId}}/{{eventUid}}.ics"
+  headers:
+    - name: Accept
+      value: text/calendar
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status !== 200) {
+          throw new Error(`Expected 200 OK, got ${res.status}`);
+        }
+
+        const eventIcs = typeof res.body === 'string'
+          ? res.body
+          : String(res.body ?? '');
+
+        if (!eventIcs.includes('BEGIN:VCALENDAR')) {
+          throw new Error('Response does not look like an ICS calendar payload');
+        }
+
+        bru.setEnvVar('eventIcs', eventIcs);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

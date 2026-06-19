@@ -1,0 +1,31 @@
+info:
+  name: Publish addressbook
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{sabreURL}}/addressbooks/{{baseId}}/{{addressBookId}}.json"
+  headers:
+    - name: Content-Type
+      value: application/json;charset=UTF-8
+    - name: Accept
+      value: application/json, text/plain, */*
+  body:
+    type: json
+    data: |-
+      {
+        "dav:publish-addressbook": {
+          "privilege": "{DAV:}read"
+        }
+      }
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

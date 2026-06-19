@@ -1,0 +1,40 @@
+info:
+  name: Grant addressbook delegation
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{sabreURL}}/addressbooks/{{baseId}}/{{addressBookId}}.json"
+  headers:
+    - name: Content-Type
+      value: application/json;charset=UTF-8
+    - name: Accept
+      value: application/json, text/plain, */*
+  body:
+    type: json
+    data: |-
+      {
+        "dav:share-resource": {
+          "dav:sharee": [
+            {
+              "dav:href": "mailto:{{delegatedUserEmail}}",
+              "dav:share-access": 3
+            },
+            {
+              "dav:href": "principals/users/{{baseId}}",
+              "dav:share-access": 1
+            }
+          ]
+        }
+      }
+  auth:
+    type: basic
+    username: "{{adminUsername}}&{{userEmail}}"
+    password: "{{adminPassword}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

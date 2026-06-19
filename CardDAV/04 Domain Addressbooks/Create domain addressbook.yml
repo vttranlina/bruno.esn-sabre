@@ -1,0 +1,32 @@
+info:
+  name: Create domain addressbook
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{sabreURL}}/addressbooks/{{domainId}}.json"
+  headers:
+    - name: TwakeCalendarToken
+      value: "{{technicalToken}}"
+    - name: Content-Type
+      value: application/json;charset=UTF-8
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "id": "dab",
+        "dav:name": "Domain address book",
+        "carddav:description": "Domain address book",
+        "dav:acl": [ "{DAV:}read" ],
+        "type": "group",
+        "state": "enabled"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
